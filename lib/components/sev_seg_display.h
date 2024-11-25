@@ -7,6 +7,8 @@
 
 constexpr size_t pins_count{8};
 constexpr size_t digits_count{10};
+constexpr size_t dot_led_index{7};
+constexpr size_t dash_led_index{6};
 
 constexpr uint8_t digit_segments[digits_count]{
     0b1111110,
@@ -36,22 +38,23 @@ public:
             _leds[i].turn_off();
     }
 
-    void display_digit(unsigned digit, bool dot = false)
+    void show(unsigned digit, bool dot = false)
     {
         clear();
-        if (digit < digits_count)
-            show_segments(digit_segments[digit]);
+        show_segments(digit_segments[digit % 10]);
         if (dot)
-            _leds[pins_count - 1].turn_on();
+            _leds[dot_led_index].turn_on();
     }
 
-    void display_dash()
+    void show_dash()
     {
         clear();
-        _leds[pins_count - 2].turn_on();
+        _leds[dash_led_index].turn_on();
     }
 
 private:
+    Output _leds[pins_count];
+
     void show_segments(const uint8_t segments)
     {
         uint8_t read_bit{1 << (pins_count - 2)};
@@ -59,8 +62,6 @@ private:
             if (segments & read_bit)
                 _leds[i].turn_on();
     }
-
-    Output _leds[pins_count];
 };
 
 #endif

@@ -17,15 +17,9 @@ public:
 
     Output() = default;
 
-    void turn_on()
-    {
-        digitalWrite(_pin, HIGH);
-    }
+    void turn_on() { digitalWrite(_pin, HIGH); }
 
-    void turn_off()
-    {
-        digitalWrite(_pin, LOW);
-    }
+    void turn_off() { digitalWrite(_pin, LOW); }
 
 private:
     uint8_t _pin;
