@@ -3,8 +3,6 @@
 
 #include <Arduino.h>
 
-constexpr unsigned long update_cooldown{10};
-
 class DelayedUpdater final
 {
 public:
@@ -17,7 +15,7 @@ public:
     bool can_update()
     {
         const unsigned long now{millis()};
-        if (now - _last_update_time > update_cooldown)
+        if (now - _last_update_time >= _delay)
         {
             _last_update_time = now;
             return true;
