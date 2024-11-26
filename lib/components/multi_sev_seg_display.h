@@ -4,6 +4,7 @@
 #include "output.h"
 #include "sev_seg_display.h"
 #include "utils/count_int_digits.h"
+#include "utils/count_int_digits.h"
 
 enum class CharType
 {
@@ -15,7 +16,7 @@ enum class CharType
 struct Char
 {
     CharType type;
-    uint8_t value;
+    unsigned value;
     bool has_dot;
 };
 
@@ -29,11 +30,9 @@ public:
         : _display{display},
           _char_index{0}
     {
+        clear();
         for (size_t i{0}; i < N; ++i)
-        {
             _digits[i] = Output{digit_pins[i], true};
-            _displayed_chars[i] = Char{};
-        }
     }
 
     MultiSevSegDisplay() = default;
@@ -41,38 +40,22 @@ public:
     void show(int number)
     {
         clear();
-        size_t offset{0};
-        if (number < 0)
-        {
-            _displayed_chars[offset++].type = CharType::dash;
-            number = -number;
-        }
-        const size_t digits{count_int_digits(number)};
-        for (size_t i{0}; i < N - offset and i < digits; ++i)
-        {
-            const size_t char_index{N - 1 - i};
-            _displayed_chars[char_index].type = CharType::digit;
-            _displayed_chars[char_index].value = number % 10;
-            number /= 10;
-        }
+        set_displayed_chars(number);
+    }
+
+    void show(float number, size_t precision = 1)
+    {
+        clear();
+        fill_with_digits(precision + 1, 0);
+        add_dot(from_end(precision));
+        set_displayed_chars(static_cast<int>(
+            number * (pow(10, precision)) + 0.5));
     }
 
     void update()
     {
-        const Char character{_displayed_chars[_char_index]};
-        switch (character.type)
-        {
-        case CharType::dash:
-            _display.show_dash();
-            break;
-        case CharType::digit:
-            _display.show(character.value, character.has_dot);
-            break;
-        default:
-            _display.clear();
-            break;
-        }
-        blink_digit();
+        show_char(_displayed_chars[_char_index]);
+        blink();
         _char_index = (_char_index + 1) % N;
     }
 
@@ -88,7 +71,67 @@ private:
     Char _displayed_chars[N];
     size_t _char_index;
 
-    void blink_digit()
+    size_t from_end(size_t index) const
+    {
+        return N - 1 - index;
+    }
+
+    bool char_index_is_valid(size_t index) const
+    {
+        return index >= 0 and index < N;
+    }
+
+    void add_dot(size_t index)
+    {
+        if (char_index_is_valid(index))
+            _displayed_chars[index].has_dot = true;
+    }
+
+    void add_dash(size_t index)
+    {
+        if (char_index_is_valid(index))
+            _displayed_chars[index].type = CharType::dash;
+    }
+
+    void fill_with_digits(size_t length, unsigned digit)
+    {
+        for (size_t i{0}; i < length and i < N; ++i)
+            set_digit(from_end(i), digit);
+    }
+
+    void set_displayed_chars(int number)
+    {
+        int number_reader{abs(number)};
+        const size_t digits{count_int_digits(number_reader)};
+        for (size_t i{0}; i < digits and i < N; ++i, number_reader /= 10)
+            set_digit(from_end(i), number_reader % 10);
+        if (number < 0)
+            add_dash(0);
+    }
+
+    void set_digit(size_t index, unsigned digit)
+    {
+        _displayed_chars[index].type = CharType::digit;
+        _displayed_chars[index].value = digit;
+    }
+
+    void show_char(const Char &character)
+    {
+        switch (character.type)
+        {
+        case CharType::dash:
+            _display.show_dash();
+            break;
+        case CharType::digit:
+            _display.show(character.value, character.has_dot);
+            break;
+        default:
+            _display.clear();
+            break;
+        }
+    }
+
+    void blink()
     {
         _digits[_char_index].turn_off();
         delay(1);

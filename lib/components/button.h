@@ -4,16 +4,16 @@
 #include <Arduino.h>
 
 #include "utils/delayed_updater.h"
+#include "utils/delayed_updater.h"
 
 class Button final
 {
 public:
-    explicit Button(uint8_t pin, unsigned long update_delay = 10UL)
+    explicit Button(uint8_t pin, unsigned long update_frequency = 10UL)
         : _pin{pin},
-          _delayed_updater{DelayedUpdater{update_delay}},
+          _delayed_updater{DelayedUpdater{update_frequency}},
           _pressed{false},
           _just_pressed{false}
-
     {
         pinMode(pin, INPUT_PULLUP);
     }

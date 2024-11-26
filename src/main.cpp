@@ -16,8 +16,7 @@ float count{0};
 unsigned long time{0};
 
 void update();
-void show_millis();
-void change_count_by(int by);
+void change_count_by(float by);
 
 void setup()
 {
@@ -28,10 +27,9 @@ void loop()
 {
     update();
     if (increment_button.is_just_released())
-        change_count_by(100);
+        change_count_by(0.1);
     if (decrement_button.is_just_released())
-        change_count_by(-100);
-    show_millis();
+        change_count_by(-0.1);
 }
 
 void update()
@@ -41,15 +39,7 @@ void update()
     display.update();
 }
 
-void show_millis()
-{
-    const unsigned long old_time{time};
-    time = millis() / 100;
-    if (time != old_time)
-        change_count_by(1);
-}
-
-void change_count_by(int by)
+void change_count_by(float by)
 {
     count += by;
     display.show(count);

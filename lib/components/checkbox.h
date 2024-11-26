@@ -6,8 +6,8 @@
 class CheckBox final
 {
 public:
-    explicit CheckBox(uint8_t pin, unsigned long update_delay = 10UL)
-        : _button{pin, update_delay},
+    explicit CheckBox(uint8_t pin, unsigned long update_frequency = 10UL)
+        : _button{pin, update_frequency},
           _toggled{false},
           _just_toggled_on{false},
           _just_toggled_off{false} {}
