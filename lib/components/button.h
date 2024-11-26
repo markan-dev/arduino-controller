@@ -8,7 +8,7 @@
 class Button final
 {
 public:
-    explicit Button(uint8_t pin, unsigned long update_frequency = 10UL)
+    explicit Button(uint8_t pin, unsigned long update_frequency = 10000UL)
         : _pin{pin},
           _delayed_updater{DelayedUpdater{update_frequency}},
           _pressed{false},

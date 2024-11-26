@@ -27,7 +27,7 @@ public:
     explicit MultiSevSegDisplay(
         SevSegDisplay &&display,
         const uint8_t digit_pins[N],
-        unsigned long update_frequency = 1UL)
+        unsigned long update_frequency = 2000UL)
         : _display{display},
           _char_index{0},
           _delayed_updater{update_frequency}

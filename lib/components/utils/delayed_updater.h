@@ -8,13 +8,13 @@ class DelayedUpdater final
 public:
     explicit DelayedUpdater(unsigned long delay)
         : _delay{delay},
-          _last_update_time{millis()} {}
+          _last_update_time{micros()} {}
 
     DelayedUpdater() = default;
 
     bool can_update()
     {
-        const unsigned long now{millis()};
+        const unsigned long now{micros()};
         if (now - _last_update_time >= _delay)
         {
             _last_update_time = now;
