@@ -4,7 +4,7 @@
 #include "output.h"
 #include "sev_seg_display.h"
 #include "utils/count_int_digits.h"
-#include "utils/count_int_digits.h"
+#include "utils/delayed_updater.h"
 
 enum class CharType
 {
@@ -26,9 +26,11 @@ class MultiSevSegDisplay final
 public:
     explicit MultiSevSegDisplay(
         SevSegDisplay &&display,
-        const uint8_t digit_pins[N])
+        const uint8_t digit_pins[N],
+        unsigned long update_frequency = 1UL)
         : _display{display},
-          _char_index{0}
+          _char_index{0},
+          _delayed_updater{update_frequency}
     {
         clear();
         for (size_t i{0}; i < N; ++i)
@@ -48,15 +50,19 @@ public:
         clear();
         fill_with_digits(precision + 1, 0);
         add_dot(from_end(precision));
-        set_displayed_chars(static_cast<int>(
-            number * (pow(10, precision)) + 0.5));
+        set_displayed_chars(
+            static_cast<int>(round(number * pow(10, precision))));
     }
 
     void update()
     {
-        show_char(_displayed_chars[_char_index]);
-        blink();
-        _char_index = (_char_index + 1) % N;
+        if (_delayed_updater.can_update())
+        {
+            _digits[_char_index].turn_on();
+            _char_index = (_char_index + 1) % N;
+            show_char(_displayed_chars[_char_index]);
+            _digits[_char_index].turn_off();
+        }
     }
 
     void clear()
@@ -65,11 +71,24 @@ public:
             _displayed_chars[i] = Char{};
     }
 
+    void add_dot(size_t index)
+    {
+        if (char_index_is_valid(index))
+            _displayed_chars[index].has_dot = true;
+    }
+
+    void remove_dot(size_t index)
+    {
+        if (char_index_is_valid(index))
+            _displayed_chars[index].has_dot = false;
+    }
+
 private:
     SevSegDisplay _display;
     Output _digits[N];
     Char _displayed_chars[N];
     size_t _char_index;
+    DelayedUpdater _delayed_updater;
 
     size_t from_end(size_t index) const
     {
@@ -79,12 +98,6 @@ private:
     bool char_index_is_valid(size_t index) const
     {
         return index >= 0 and index < N;
-    }
-
-    void add_dot(size_t index)
-    {
-        if (char_index_is_valid(index))
-            _displayed_chars[index].has_dot = true;
     }
 
     void add_dash(size_t index)
@@ -129,13 +142,6 @@ private:
             _display.clear();
             break;
         }
-    }
-
-    void blink()
-    {
-        _digits[_char_index].turn_off();
-        delay(1);
-        _digits[_char_index].turn_on();
     }
 };
 

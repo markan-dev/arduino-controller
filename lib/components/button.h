@@ -4,7 +4,6 @@
 #include <Arduino.h>
 
 #include "utils/delayed_updater.h"
-#include "utils/delayed_updater.h"
 
 class Button final
 {
