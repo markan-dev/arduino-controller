@@ -3,54 +3,57 @@
 
 #include "button.h"
 
-class CheckBox final
+namespace ArduinoComponents
 {
-public:
-    explicit CheckBox(uint8_t pin, unsigned long update_frequency = 10000UL)
-        : _button{pin, update_frequency},
-          _toggled{false},
-          _just_toggled_on{false},
-          _just_toggled_off{false} {}
-
-    CheckBox() = default;
-
-    void update()
+    class CheckBox final
     {
-        _button.update();
-        if (_button.is_just_released())
-            update_flags();
-        else
-            clear_just_flags();
-    }
+    public:
+        explicit CheckBox(uint8_t pin, unsigned long update_delay = 10000UL)
+            : _button{pin, update_delay},
+              _toggled{false},
+              _just_toggled_on{false},
+              _just_toggled_off{false} {}
 
-    bool set_toggled(bool toggled) { _toggled = toggled; }
+        CheckBox() = default;
 
-    bool is_toggled() const { return _toggled; }
+        void update(unsigned long delta_time)
+        {
+            _button.update(delta_time);
+            if (_button.is_just_released())
+                update_flags();
+            else
+                clear_just_flags();
+        }
 
-    bool is_just_toggled_on() const { return _just_toggled_on; }
+        bool set_toggled(bool toggled) { _toggled = toggled; }
 
-    bool is_just_toggled_off() const { return _just_toggled_off; }
+        bool is_toggled() const { return _toggled; }
 
-private:
-    Button _button;
-    bool _toggled;
-    bool _just_toggled_on;
-    bool _just_toggled_off;
+        bool is_just_toggled_on() const { return _just_toggled_on; }
 
-    void update_flags()
-    {
-        _toggled = not _toggled;
-        if (_toggled)
-            _just_toggled_on = true;
-        else
-            _just_toggled_off = true;
-    }
+        bool is_just_toggled_off() const { return _just_toggled_off; }
 
-    void clear_just_flags()
-    {
-        _just_toggled_on = false;
-        _just_toggled_off = false;
-    }
-};
+    private:
+        Button _button;
+        bool _toggled;
+        bool _just_toggled_on;
+        bool _just_toggled_off;
+
+        void update_flags()
+        {
+            _toggled = not _toggled;
+            if (_toggled)
+                _just_toggled_on = true;
+            else
+                _just_toggled_off = true;
+        }
+
+        void clear_just_flags()
+        {
+            _just_toggled_on = false;
+            _just_toggled_off = false;
+        }
+    };
+}
 
 #endif

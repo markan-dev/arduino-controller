@@ -3,26 +3,29 @@
 
 #include <Arduino.h>
 
-class Output final
+namespace ArduinoComponents
 {
-public:
-    explicit Output(uint8_t pin, bool on = false) : _pin{pin}
+    class Output final
     {
-        pinMode(pin, OUTPUT);
-        if (on)
-            turn_on();
-        else
-            turn_off();
-    }
+    public:
+        explicit Output(uint8_t pin, bool on = false) : _pin{pin}
+        {
+            pinMode(pin, OUTPUT);
+            if (on)
+                turn_on();
+            else
+                turn_off();
+        }
 
-    Output() = default;
+        Output() = default;
 
-    void turn_on() { digitalWrite(_pin, HIGH); }
+        void turn_on() { digitalWrite(_pin, HIGH); }
 
-    void turn_off() { digitalWrite(_pin, LOW); }
+        void turn_off() { digitalWrite(_pin, LOW); }
 
-private:
-    uint8_t _pin;
-};
+    private:
+        uint8_t _pin;
+    };
+}
 
 #endif

@@ -1,31 +1,34 @@
-#ifndef DELAYED_UPDATER_H
-#define DELAYED_UPDATER_H
+#ifndef UTILS_DELAYED_UPDATER_H
+#define UTILS_DELAYED_UPDATER_H
 
 #include <Arduino.h>
 
-class DelayedUpdater final
+namespace ArduinoComponents
 {
-public:
-    explicit DelayedUpdater(unsigned long delay)
-        : _delay{delay},
-          _last_update_time{micros()} {}
-
-    DelayedUpdater() = default;
-
-    bool can_update()
+    class DelayedUpdater final
     {
-        const unsigned long now{micros()};
-        if (now - _last_update_time >= _delay)
-        {
-            _last_update_time = now;
-            return true;
-        }
-        return false;
-    }
+    public:
+        explicit DelayedUpdater(unsigned long delay)
+            : _delay{delay},
+              _time{0} {}
 
-private:
-    unsigned long _delay;
-    unsigned long _last_update_time;
-};
+        DelayedUpdater() = default;
+
+        bool can_update(unsigned long delta_time)
+        {
+            _time += delta_time;
+            if (_time >= _delay)
+            {
+                _time %= _delay;
+                return true;
+            }
+            return false;
+        }
+
+    private:
+        unsigned long _delay;
+        unsigned long _time;
+    };
+}
 
 #endif
