@@ -6,7 +6,7 @@ namespace ArduinoComponents
     class TimeGetter final
     {
     public:
-        TimeGetter(unsigned long time = 0) : _time{time} {}
+        explicit TimeGetter(unsigned long time = 0) : _time{time} {}
 
         unsigned long get_delta(unsigned long current_time)
         {
