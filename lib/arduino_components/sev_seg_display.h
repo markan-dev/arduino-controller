@@ -1,5 +1,5 @@
-#ifndef SEV_SEG_DISPLAY
-#define SEV_SEG_DISPLAY
+#ifndef SEV_SEG_DISPLAY_H
+#define SEV_SEG_DISPLAY_H
 
 #include <Arduino.h>
 
