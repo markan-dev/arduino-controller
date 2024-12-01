@@ -5,6 +5,8 @@
 
 namespace ArduinoComponents
 {
+    constexpr char field_separator{';'};
+
     class SerialPort final
     {
     public:
@@ -19,7 +21,7 @@ namespace ArduinoComponents
         template <typename... Args>
         void write_line(Args... args) const
         {
-            (Serial.print(args), ...);
+            write_separed_fields(args...);
             Serial.println();
         }
 
@@ -44,6 +46,17 @@ namespace ArduinoComponents
 
     private:
         String _buffer;
+
+        template <typename T, typename... Args>
+        void write_separed_fields(T field, Args... rest) const
+        {
+            Serial.print(field);
+            if constexpr (sizeof...(rest) > 0)
+            {
+                Serial.print(field_separator);
+                write_separed_fields(rest...);
+            }
+        }
     };
 }
 
