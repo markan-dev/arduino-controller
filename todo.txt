@@ -1,2 +1,0 @@
-shift registers
-periodic_button
