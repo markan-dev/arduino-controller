@@ -1,9 +1,9 @@
-#ifndef MULTI_SEV_SEG_DISPLAY_H
-#define MULTI_SEV_SEG_DISPLAY_H
+#ifndef SEV_SEG_DISPLAY_MULTI_SEV_SEG_DISPLAY_H
+#define SEV_SEG_DISPLAY_MULTI_SEV_SEG_DISPLAY_H
 
+#include "count_int_digits.h"
 #include "output.h"
 #include "sev_seg_display.h"
-#include "utils/count_int_digits.h"
 #include "utils/delayed_updater.h"
 
 namespace ArduinoComponents
@@ -27,7 +27,7 @@ namespace ArduinoComponents
     {
     public:
         explicit MultiSevSegDisplay(
-            SevSegDisplay &&display,
+            SevSegDisplay &display,
             const uint8_t digit_pins[N],
             unsigned long update_delay = 2000UL)
             : _display{display},
@@ -86,7 +86,7 @@ namespace ArduinoComponents
         }
 
     private:
-        SevSegDisplay _display;
+        SevSegDisplay &_display;
         Output _digits[N];
         Char _displayed_chars[N];
         size_t _char_index;

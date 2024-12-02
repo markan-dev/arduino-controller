@@ -1,5 +1,5 @@
-#ifndef BUTTON_H
-#define BUTTON_H
+#ifndef BUTTON_BUTTON_H
+#define BUTTON_BUTTON_H
 
 #include <Arduino.h>
 

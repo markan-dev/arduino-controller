@@ -1,51 +1,66 @@
 #include <Arduino.h>
 
-#include <button.h>
-#include <sev_seg_display.h>
+#include <button/button.h>
+#include <serial_port.h>
+#include <sev_seg_display/multi_sev_seg_display.h>
+#include <sev_seg_display/sev_seg_display_impl.h>
 #include <time.h>
-#include <multi_sev_seg_display.h>
 
 using ArduinoComponents::Button;
 using ArduinoComponents::MultiSevSegDisplay;
-using ArduinoComponents::SevSegDisplay;
+using ArduinoComponents::SerialPort;
+using ArduinoComponents::SevSegDisplayImpl;
 using ArduinoComponents::Time;
 
 constexpr uint8_t display_pins[]{2, 3, 4, 5, 6, 7, 8, 9};
 constexpr uint8_t digit_pins[]{10, 11, 12, 13};
 
 Time time_getter{micros};
-Button increment_button{A4};
-Button decrement_button{A5};
-MultiSevSegDisplay<4> display{SevSegDisplay{display_pins}, digit_pins};
-
-float count{0};
+SerialPort port{};
+Button button1{A5};
+Button button2{A4};
+SevSegDisplayImpl _digit_display{display_pins};
+MultiSevSegDisplay<4> display{_digit_display, digit_pins};
 
 void update(unsigned long delta_time);
-void change_count_by(float by);
+void send_input();
+void read_output();
 
 void setup()
 {
-    display.show(count);
+    port.connect(9600);
+    port.write_line("OK");
 }
 
 void loop()
 {
     update(time_getter.get_delta());
-    if (increment_button.is_just_released())
-        change_count_by(0.1);
-    if (decrement_button.is_just_released())
-        change_count_by(-0.1);
+    read_output();
+    send_input();
 }
 
 void update(unsigned long delta_time)
 {
-    increment_button.update(delta_time);
-    decrement_button.update(delta_time);
+    button1.update(delta_time);
+    button2.update(delta_time);
     display.update(delta_time);
 }
 
-void change_count_by(float by)
+void send_input()
 {
-    count += by;
-    display.show(count);
+    if (button1.is_just_pressed())
+        port.write_line("button1", true);
+    if (button1.is_just_released())
+        port.write_line("button1", false);
+    if (button2.is_just_pressed())
+        port.write_line("button2", true);
+    if (button2.is_just_released())
+        port.write_line("button2", false);
+}
+
+void read_output()
+{
+    const String input{port.read_line()};
+    if (input.length() > 0)
+        display.show(static_cast<int>(input.toInt()));
 }

@@ -1,5 +1,5 @@
-#ifndef CHECKBOX_H
-#define CHECKBOX_H
+#ifndef BUTTON_CHECKBOX_H
+#define BUTTON_CHECKBOX_H
 
 #include "button.h"
 
