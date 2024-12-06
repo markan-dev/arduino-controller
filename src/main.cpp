@@ -14,6 +14,9 @@ using ArduinoComponents::Time;
 
 constexpr uint8_t display_pins[]{2, 3, 4, 5, 6, 7, 8, 9};
 constexpr uint8_t digit_pins[]{10, 11, 12, 13};
+constexpr unsigned long baud_rate{9600};
+
+const String connection_message{"OK"};
 
 Time time_getter{micros};
 SerialPort port{};
@@ -28,8 +31,8 @@ void read_output();
 
 void setup()
 {
-    port.connect(9600);
-    port.write_line("OK");
+    port.connect(baud_rate);
+    port.write_line(connection_message);
 }
 
 void loop()
