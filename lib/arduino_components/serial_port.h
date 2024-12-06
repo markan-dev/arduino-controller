@@ -5,18 +5,14 @@
 
 namespace ArduinoComponents
 {
-    constexpr char field_separator{';'};
-
     class SerialPort final
     {
     public:
-        explicit SerialPort() : _buffer{} {}
+        explicit SerialPort(char value_separator = ';')
+            : _value_separator{value_separator},
+              _buffer{} {}
 
-        void connect(unsigned long baud) const
-        {
-            Serial.begin(baud);
-            Serial.setTimeout(0);
-        }
+        void connect(unsigned long baud) const { Serial.begin(baud); }
 
         template <typename... Args>
         void write_line(Args... args) const
@@ -31,20 +27,15 @@ namespace ArduinoComponents
             {
                 const char c{static_cast<char>(Serial.read())};
                 if (c == '\n')
-                {
-                    const String buffer{_buffer};
-                    _buffer = "";
-                    return buffer;
-                }
+                    return flush_buffer();
                 else
-                {
                     _buffer += c;
-                }
             }
             return "";
         }
 
     private:
+        char _value_separator;
         String _buffer;
 
         template <typename T, typename... Args>
@@ -53,9 +44,16 @@ namespace ArduinoComponents
             Serial.print(field);
             if constexpr (sizeof...(rest) > 0)
             {
-                Serial.print(field_separator);
+                Serial.print(_value_separator);
                 write_separed_fields(rest...);
             }
+        }
+
+        String flush_buffer()
+        {
+            const String buffer{_buffer};
+            _buffer = "";
+            return buffer;
         }
     };
 }
