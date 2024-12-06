@@ -19,7 +19,7 @@ namespace ArduinoComponents
         void update(unsigned long delta_time)
         {
             _button.update(delta_time);
-            if (_button.is_just_released())
+            if (_button.is_just_pressed())
                 update_flags();
             else
                 clear_just_flags();
