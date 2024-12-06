@@ -2,7 +2,7 @@
 #define SEV_SEG_DISPLAY_MULTI_SEV_SEG_DISPLAY_H
 
 #include "count_int_digits.h"
-#include "output.h"
+#include "output/digital_output.h"
 #include "sev_seg_display.h"
 #include "utils/delayed_updater.h"
 
@@ -36,7 +36,7 @@ namespace ArduinoComponents
         {
             clear();
             for (size_t i{0}; i < N; ++i)
-                _digits[i] = Output{digit_pins[i], true};
+                _digits[i] = DigitalOutput{digit_pins[i], true};
         }
 
         MultiSevSegDisplay() = default;
@@ -87,7 +87,7 @@ namespace ArduinoComponents
 
     private:
         SevSegDisplay &_display;
-        Output _digits[N];
+        DigitalOutput _digits[N];
         Char _displayed_chars[N];
         size_t _char_index;
         DelayedUpdater _delayed_updater;

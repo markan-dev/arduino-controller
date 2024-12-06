@@ -4,7 +4,7 @@
 #include <Arduino.h>
 
 #include "constants.h"
-#include "output.h"
+#include "output/digital_output.h"
 #include "sev_seg_display.h"
 
 namespace ArduinoComponents
@@ -19,7 +19,7 @@ namespace ArduinoComponents
         explicit SevSegDisplayImpl(const uint8_t display_pins[pins_count])
         {
             for (size_t i{0}; i < pins_count; ++i)
-                _leds[i] = Output{display_pins[i]};
+                _leds[i] = DigitalOutput{display_pins[i]};
         }
 
         SevSegDisplayImpl() = default;
@@ -45,7 +45,7 @@ namespace ArduinoComponents
         }
 
     private:
-        Output _leds[pins_count];
+        DigitalOutput _leds[pins_count];
 
         void show_segments(const uint8_t segments)
         {
