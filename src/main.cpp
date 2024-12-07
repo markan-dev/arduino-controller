@@ -18,7 +18,7 @@ constexpr unsigned long baud_rate{9600};
 
 const String connection_message{"OK"};
 
-Time time_getter{micros};
+Time time{micros};
 SerialPort port{};
 Button button1{A5};
 Button button2{A4};
@@ -37,7 +37,7 @@ void setup()
 
 void loop()
 {
-    update(time_getter.get_delta());
+    update(time.get_delta());
     read_output();
     send_input();
 }

@@ -5,10 +5,10 @@
 
 namespace ArduinoComponents
 {
-    class DigitalOutput
+    class AnalogOutput
     {
     public:
-        explicit DigitalOutput(uint8_t pin, int value = 0) : _pin{pin}
+        explicit AnalogOutput(uint8_t pin, int value = 0) : _pin{pin}
         {
             pinMode(pin, OUTPUT);
             analogWrite(pin, value);
@@ -16,7 +16,7 @@ namespace ArduinoComponents
 
         void set_value(int value) const { analogWrite(_pin, value); }
 
-        DigitalOutput() = default;
+        AnalogOutput() = default;
 
     private:
         uint8_t _pin;
