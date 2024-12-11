@@ -2,28 +2,25 @@
 
 #include <button/button.h>
 #include <serial_port.h>
-#include <sev_seg_display/multi_sev_seg_display.h>
-#include <sev_seg_display/sev_seg_display_impl.h>
-#include <time.h>
+#include <proximity_sensor.h>
+#include <time/time.h>
 
 using ArduinoComponents::Button;
-using ArduinoComponents::MultiSevSegDisplay;
+using ArduinoComponents::ProximitySensor;
 using ArduinoComponents::SerialPort;
-using ArduinoComponents::SevSegDisplayImpl;
 using ArduinoComponents::Time;
 
-constexpr uint8_t display_pins[]{2, 3, 4, 5, 6, 7, 8, 9};
-constexpr uint8_t digit_pins[]{10, 11, 12, 13};
 constexpr unsigned long baud_rate{9600};
 
 const String connection_message{"OK"};
 
+unsigned proximity{0};
+
 Time time{micros};
 SerialPort port{};
-Button button1{A5};
-Button button2{A4};
-SevSegDisplayImpl _digit_display{display_pins};
-MultiSevSegDisplay<4> display{_digit_display, digit_pins};
+ProximitySensor sensor{2};
+Button button1{3};
+Button button2{4};
 
 void update(unsigned long delta_time);
 void send_input();
@@ -46,7 +43,7 @@ void update(unsigned long delta_time)
 {
     button1.update(delta_time);
     button2.update(delta_time);
-    display.update(delta_time);
+    sensor.update(delta_time, proximity);
 }
 
 void send_input()
@@ -65,5 +62,5 @@ void read_output()
 {
     const String input{port.read_line()};
     if (input.length() > 0)
-        display.show(static_cast<int>(input.toInt()));
+        proximity = input.toInt();
 }

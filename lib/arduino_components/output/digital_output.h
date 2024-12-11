@@ -8,7 +8,9 @@ namespace ArduinoComponents
     class DigitalOutput final
     {
     public:
-        explicit DigitalOutput(uint8_t pin, bool on = false) : _pin{pin}
+        explicit DigitalOutput(uint8_t pin, bool on = false)
+            : _pin{pin},
+              _state{false}
         {
             pinMode(pin, OUTPUT);
             if (on)
@@ -19,12 +21,29 @@ namespace ArduinoComponents
 
         DigitalOutput() = default;
 
-        void turn_on() const { digitalWrite(_pin, HIGH); }
+        void turn_on()
+        {
+            digitalWrite(_pin, HIGH);
+            _state = true;
+        }
 
-        void turn_off() const { digitalWrite(_pin, LOW); }
+        void turn_off()
+        {
+            digitalWrite(_pin, LOW);
+            _state = false;
+        }
+
+        void toggle()
+        {
+            if (_state)
+                turn_off();
+            else
+                turn_on();
+        }
 
     private:
         uint8_t _pin;
+        bool _state;
     };
 }
 

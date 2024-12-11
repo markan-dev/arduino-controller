@@ -3,7 +3,7 @@
 
 #include <Arduino.h>
 
-#include "utils/delayed_updater.h"
+#include "time/delayed_updater.h"
 
 namespace ArduinoComponents
 {

@@ -4,7 +4,7 @@
 #include "count_int_digits.h"
 #include "output/digital_output.h"
 #include "sev_seg_display.h"
-#include "utils/delayed_updater.h"
+#include "time/delayed_updater.h"
 
 namespace ArduinoComponents
 {
