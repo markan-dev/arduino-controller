@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=400px" />
+    <script src="socket.io/socket.io.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="script/main.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <h1 class="title">Arduino controller</h1>
+        <ul>
+            <li>
+                <label for="connectionState">Connection state: </label>
+                <span id="connectionState" class="display"></span>
+            </li>
+            <li class="focusable">
+                <label for="inputSlider">Display value:</label>
+                <input type="range" id="inputSlider" min="0" max="255" value="50" step="1">
+            </li>
+            <li>
+                <label for="button1">Button1: </label>
+                <span class="display" id="button1"></span>
+            </li>
+            <li>
+                <label for="button2">Button2: </label>
+                <span class="display" id="button2"></span>
+            </li>
+        </ul>
+    </main>
+</body>
+
+</html>
