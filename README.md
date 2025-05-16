@@ -4,7 +4,7 @@
 
 The `arduino_with_node_js` project is designed to facilitate communication between an `esp32` microcontroller and a Node.js server using WebSockets. This project is structured into two main components: the server (`NodeJS`) and the microcontroller (`C++` on `PlatformIO`).
 
-> You can use If you change `platformio.ini`
+> You can use any controller if you modify the `platformio.ini` file.
 
 ## Microcontroller
 
