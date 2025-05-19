@@ -17,7 +17,7 @@ The [microcontroller](microcontroller) part is responsible for handling hardware
 - **Serial Monitor**
 - **Proximity Sensor (Mock)**
 
-> **Note**: The **proximity sensor** simulates the behavior of a `car parking sensor`. The `LED` connected to the microcontroller will blink at intervals based on the proximity changes detected by the mock sensor.
+> **Note** The **proximity sensor** simulates the behavior of a `car parking sensor`. The `LED` connected to the microcontroller will blink at intervals based on the proximity changes detected by the mock sensor.
 
 ## Server
 
