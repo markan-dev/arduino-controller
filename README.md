@@ -6,7 +6,7 @@
 
 > **Warning** If you use different controller you must change the `board` in the [platformio.ini](microcontroller/platformio.ini) file.
 
-![showcase](showcase.png)
+![showcase](examples/showcase.png)
 
 ## Microcontroller
 
