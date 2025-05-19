@@ -1,6 +1,6 @@
-const { SerialPort, ReadlineParser } = require("serialport");
+import { SerialPort, ReadlineParser } from "serialport";
 
-class Arduino {
+export default class Arduino {
     #config;
     #port;
     #parser;
@@ -13,7 +13,7 @@ class Arduino {
         this.#handlers = {
             arduinoDisconnected: null,
             arduinoConnected: null,
-            portData: null,
+            serialData: null,
         };
     }
 
@@ -26,7 +26,7 @@ class Arduino {
     }
 
     onSerialData(handler) {
-        this.#handlers.portData = handler;
+        this.#handlers.serialData = handler;
     }
 
     serialConnect() {
@@ -35,20 +35,23 @@ class Arduino {
     }
 
     serialWrite(...args) {
-        this.#port.write(args.join(this.#config.valueSeparator) + '\n');
+        this.#port.write(args.join(this.#config.valueSeparator) + "\n");
     }
 
     #createPort() {
-        this.#port = new SerialPort(
-            this.#config.port, e => { if (e) this.#onArduinoDisconnected(e) });
-        this.#port.on('error', this.#onArduinoDisconnected.bind(this));
+        this.#port = new SerialPort(this.#config.port, (e) => {
+            if (e) this.#onArduinoDisconnected(e);
+        });
+        this.#port.on("error", this.#onArduinoDisconnected.bind(this));
     }
 
     #onArduinoDisconnected(_e) {
         this.#deletePortAndParser();
         this.#handlers.arduinoDisconnected();
         setTimeout(
-            this.serialConnect.bind(this), this.#config.connectionInterval);
+            this.serialConnect.bind(this),
+            this.#config.connectionInterval,
+        );
     }
 
     #deletePortAndParser() {
@@ -58,15 +61,10 @@ class Arduino {
 
     #createParser() {
         this.#parser = this.#port.pipe(new ReadlineParser(this.#config.parser));
-        this.#parser.on('data', data => {
+        this.#parser.on("data", (data) => {
             if (data === this.#config.connectionMessage)
                 this.#handlers.arduinoConnected();
-            else
-                this.#handlers.portData(data);
+            else this.#handlers.serialData(data);
         });
     }
-}
-
-module.exports = {
-    Arduino
 }
