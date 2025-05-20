@@ -36,7 +36,7 @@ The [server](server) acts as the central hub for communication between the micro
 
 2. Connect your `microcontroller` to your machine using `USB` cable.
 
-3. Run:
+3. Build and upload the project:
 
 ```bash
 pio run
