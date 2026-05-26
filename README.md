@@ -1,10 +1,10 @@
-# Arduino Control Panel
+# Arduino Controller
 
 ## Overview
 
 ![showcase](examples/showcase.png)
 
-**Arduino Control Panel** is designed to facilitate communication between an
+**Arduino Controller** is designed to facilitate communication between an
 `arduino uno` microcontroller and a `web server` in real time. This project is
 structured into two main components: the `server` written in `NodeJS` and the
 `microcontroller` written in `C++17` on the `PlatformIO`.
