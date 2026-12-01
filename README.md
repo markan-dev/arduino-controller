@@ -1,8 +1,8 @@
 # Arduino Controller
 
-## Overview
-
 ![showcase](examples/showcase.png)
+
+## Overview
 
 **Arduino Controller** is designed to facilitate communication between an
 `arduino uno` microcontroller and a `web server` in real time. This project is
